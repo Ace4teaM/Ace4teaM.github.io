@@ -2,12 +2,50 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 html,
 body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
   margin: 0;
   min-height: 100%;
   background: linear-gradient(135deg, #ffffff30, #cfe5ff);
+}
+
+:root {
+    --font-heading: 'Manrope', sans-serif;
+    --color-heading: #172033;
+    --color-secondary: #64748b;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-heading);
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
 }
 
 .content {
@@ -27,6 +65,10 @@ body {
   font-size: 28pt;
   margin-top: 30px;
   margin-bottom: 10px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  width: fit-content;
 }
 
 .title+p {
@@ -34,6 +76,16 @@ body {
   font-size: 18pt;
   margin-top: 0px;
   margin-bottom: 30px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  width: fit-content;
+}
+
+.subtitle {
+    font-size: 14pt;
+    font-weight: 500;
+    text-align: justify;
 }
 
 /* Mobile < 768px */
