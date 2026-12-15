@@ -107,13 +107,22 @@ body.print { margin: 0; padding: 0; background: white; }
         margin-right: 58mm;
     }
     .print-first header .logo img { width: 25mm; height: 25mm; }
+    /* Anchor the sidebar independently of the paginated experience flow. */
+    .print-first .print-columns { position: relative; display: block; }
     .print-first aside {
-        float: right;
+        position: absolute;
+        top: 0;
+        right: 0;
         width: 54mm;
-        padding: 3mm;
-        margin: 0 0 3mm 4mm;
+        padding: 2.5mm;
+        margin: 0;
+        font-size: 8.5pt;
+        line-height: 1.2;
     }
-    .print-first::after { content: ""; display: block; clear: both; }
+    .print-first aside > div + div { margin-top: 2mm; }
+    .print-first aside h1 { font-size: 11pt; margin-bottom: 1.5mm; }
+    .print-first aside .certificats p + p { margin-top: 1mm; }
+    .print-first aside p, .print-first aside a { line-height: 1.2; }
     /* Compact skills without changing the screen layout or removing content. */
     .print-first #hardkills,
     .print-first #softkills {
