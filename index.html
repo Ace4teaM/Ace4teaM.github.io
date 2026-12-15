@@ -1,329 +1,245 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="fr">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M9MS8Z9SE2"></script>
-    <script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Thomas Auguey : développement logiciel, applications métiers, informatique industrielle et intégration de l'intelligence artificielle.">
+  <meta name="theme-color" content="#111d2e">
+  <title>Thomas AUGUEY | Développement logiciel, IT/OT et intelligence artificielle</title>
+  <link rel="stylesheet" href="./style.css">
+  <!-- Mesure d'audience facultative : aucune fonctionnalité du site n'en dépend. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-M9MS8Z9SE2"></script>
+  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-M9MS8Z9SE2');
-    </script>
-
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Thomas AUGUEY - Développeur Full Stack</title>
-    <link rel="stylesheet" href="./style.css">
+  </script>
 </head>
-
 <body>
-<div class="content">
-    <header>
-        <h1 class="title">Thomas AUGUEY</h1>
-        <p>Développeur Full Stack</p>
-        <div class="header">
-            <a href="/CV">
-                <span class="CV">CV</span>
-            </a>
-            <figure class="image" style="margin:auto;">
-                <img class="is-rounded" src="photo.png" alt="Logo">
-            </figure>
-            <article>
-                <h2>Du processus métier à l'intelligence artificielle : concevoir des flux de travail augmentés.</h2>
-                <div>
-                    <p class="subtitle">
-J'intègre l'intelligence artificielle au sein des systèmes d'information pour transformer les processus métiers. Automatisation, orchestration d'agents IA et interconnexion des applications : je développe des solutions concrètes qui mettent l'IA au service de l'efficacité opérationnelle.
-                    </p>
-                    <p>
-Issu des systèmes d'information industriels (OT) et du développement IT, je conserve une approche globale de la donnée, du circuit électronique jusqu'à l'utilisateur final.
-                    </p>
-                </div>
-            </article>
-            <div class="links">
-                <a href="https://www.linkedin.com/in/thomas-auguey-70231b170" target="_blank">
-                    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"
-                        alt="LinkedIn">
-                </a>
-                <a href="https://github.com/Ace4teaM" target="_blank">
-                    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"
-                        alt="GitHub">
-                </a>
-            </div>
+  <a class="skip-link" href="#projets">Aller aux projets</a>
+
+  <header class="site-header">
+    <nav class="navigation container" aria-label="Navigation principale">
+      <a class="brand" href="./" aria-label="Thomas Auguey, accueil">Thomas <strong>AUGUEY</strong></a>
+      <div class="nav-links">
+        <a href="#expertises">Expertises</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cv" href="./CV/">Voir le CV</a>
+      </div>
+    </nav>
+
+    <div class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Développement logiciel · Intégration IT/OT · Intelligence artificielle</p>
+        <h1>Des processus métiers aux <span>solutions intelligentes.</span></h1>
+        <p class="hero-intro">Je conçois et intègre des applications qui relient les besoins des utilisateurs, les données et les systèmes d'information. Mon parcours en informatique industrielle et en développement logiciel nourrit aujourd'hui mon travail sur l'automatisation et l'intégration de l'IA.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projets">Découvrir les projets</a>
+          <a class="button button-ghost" href="./CV/">Consulter le CV</a>
         </div>
-    </header>
-    <main>
-        <section class="competences">
-            <h2>Compétences</h2>
-            <p>Mes domaines de compétence favoris</p>
+      </div>
+      <div class="hero-aside">
+        <img class="portrait" src="./photo.png" alt="Portrait de Thomas Auguey" width="160" height="160">
+        <p class="hero-label">De l'analyse du besoin à la mise en œuvre.</p>
+        <p>Applications métiers, interfaces, API, données, supervision et services IA.</p>
+        <div class="hero-chips" aria-label="Domaines">
+          <span>Développement</span><span>Architecture</span><span>IA appliquée</span><span>IT / OT</span>
+        </div>
+      </div>
+    </div>
+  </header>
 
-            <div class="competences-lists">
-                <!-- Colonne 1 : Framework -->
-                <div class="competence">
-                    <h3>Framework</h3>
-                    <ul>
-                        <li>.NET / WPF</li>
-                        <li>Win32 / MFC</li>
-                        <li>ExpressJs / Vuetify</li>
-                    </ul>
-                </div>
+  <main>
+    <section class="section container" id="expertises" aria-labelledby="expertises-titre">
+      <div class="section-heading">
+        <p class="eyebrow">Compétences</p>
+        <h2 id="expertises-titre">Des compétences qui se complètent</h2>
+        <p>Une approche transversale pour concevoir des outils adaptés aux usages et aux contraintes des environnements réels.</p>
+      </div>
+      <div class="expertise-grid">
+        <article class="expertise">
+          <h3>Intégration de l'IA</h3>
+          <p>Applications intégrant des modèles de langage, des agents, des API et des processus de recherche ou de synthèse documentaire.</p>
+          <p class="keywords"><span class="tech-tag">Python</span> <span class="tech-tag">LLM</span> <span class="tech-tag">API</span> <span class="tech-tag">Agents IA</span></p>
+        </article>
+        <article class="expertise">
+          <h3>Développement logiciel</h3>
+          <p>Logiciels métiers et applications web, de l'analyse des besoins jusqu'à l'interface et aux services côté serveur.</p>
+          <p class="keywords"><span class="tech-tag">JavaScript</span> <span class="tech-tag">Next.js</span> <span class="tech-tag">C#</span> <span class="tech-tag">.NET</span></p>
+        </article>
+        <article class="expertise">
+          <h3>Données et architecture</h3>
+          <p>Modélisation, persistance, intégration de sources de données et communication entre composants applicatifs.</p>
+          <p class="keywords"><span class="tech-tag">SQL</span> <span class="tech-tag">PostgreSQL</span> <span class="tech-tag">REST</span> <span class="tech-tag">Tests</span></p>
+        </article>
+        <article class="expertise">
+          <h3>Informatique industrielle</h3>
+          <p>Supervision, diagnostic, réseaux industriels et échanges entre systèmes de production et applications informatiques.</p>
+          <p class="keywords"><span class="tech-tag">OPC</span> <span class="tech-tag">Supervision</span> <span class="tech-tag">IT / OT</span> <span class="tech-tag">Réseaux</span></p>
+        </article>
+      </div>
+    </section>
 
-                <!-- Colonne 2 : Outils -->
-                <div class="competence">
-                    <h3>Outils</h3>
-                    <ul>
-                        <li>Git bash</li>
-                        <li>GitHub</li>
-                        <li>Visual Studio</li>
-                        <li>Arduino IDE</li>
-                        <li>SQL-Server Profiler</li>
-                    </ul>
-                </div>
+    <section class="section section-projects" id="projets" aria-labelledby="projets-titre">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Portfolio</p>
+          <h2 id="projets-titre">Projets et réalisations</h2>
+          <p>Des projets personnels et de formation qui illustrent différentes facettes du développement, de l'architecture logicielle et de l'intégration de systèmes.</p>
+        </div>
 
-                <!-- Colonne 3 : Langages -->
-                <div class="competence">
-                    <h3>Langages</h3>
-                    <ul>
-                        <li>JavaScript ES6</li>
-                        <li>Python</li>
-                        <li>C#</li>
-                        <li>SQL</li>
-                        <li>C / C++</li>
-                    </ul>
-                </div>
-
-                <!-- Colonne 4 : Autres -->
-                <div class="competence">
-                    <h3>Autres</h3>
-                    <ul>
-                        <li>Documentation</li>
-                        <li>UI</li>
-                        <li>REST APIs</li>
-                        <li>Tests unitaires</li>
-                        <li>Protocole OPC</li>
-                    </ul>
-                </div>
+        <div class="project-grid">
+          <article class="project-card project-card-featured project-card-primary">
+            <div class="project-visual project-visual-hub">
+              <div class="visual-caption">Projet principal · Application web</div>
+              <div class="visual-wordmark">PROJECT<span>HUB</span></div>
+              <div class="visual-subtitle">Structurer · Planifier · Suivre</div>
             </div>
-        </section>
-
-        <section class="realisations">
-            <h2>Réalisations</h2>
-            <p>Quelques exemples de réalisations personnelles</p>
-            <div class="realisations-lists">
-                <div class="card">
-                    <div class="card-header">
-                        <img src="mescourses.png" />
-                    </div>
-                    <div class="card-header-title">
-                        <h3>Mes-Courses</h3>
-                    </div>
-                    <div class="card-content">
-                        <p>Vous l'avez deviné ! Sous ce nom se cache un petit utilitaire pour partager une liste de courses entre utilisateurs.</p>
-                        <p>
-                            L'Application
-                            supporte la synchronisation en temps réel online/offline dans un environnement web mobile et
-                            desktop.</p>
-                        <p>Mais
-                            pas
-                            que... l'objectif et de venir agrémenter diverses fonctionalités très utiles au
-                            quotidien !
-                        </p>
-                    </div>
-                    <div class="card-footer">
-                        <div class="badges">
-                            <img src="https://img.shields.io/badge/Vue.js-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D"
-                                alt="Vue.js">
-                            <img src="https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white"
-                                alt="Node.js">
-                        </div>
-                        <div>
-                            <p><a href="https://github.com/Ace4teaM/MesCourses">Voir le
-                                    dépôt</a>
-                                <img title="Désolé pour le moment c'est privé !"
-                                    src="https://img.shields.io/badge/Private-EE0000" width="40" height="40" />
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-header">
-                        <img src="devapps-title.png" alt="DevApps" />
-                    </div>
-                    <div class="card-header-title">
-                        <h3>&nbsp;</h3>
-                    </div>
-                    <div class="card-content">
-                        <p>
-                            DevApps est un projet ambitieux d'IDE <code>non-intrusif</code> permettant d'assister
-                            le processus de création d'un système d'information.</p>
-                        <p>Vous modélisez vos besoins et vos processus sous forme d'objets visuels. Chaque objet est scriptable et possède une structure de données naturellement éditable (texte).</p>
-                        <p>Ainsi, vous modélisez différentes parties de votre application sous forme de facettes réexploitables grâce à une collection d'objets communautaires (car oui, le logiciel ne vous impose aucun schéma de données : tous les objets sont scriptés individuellement).</p>
-                        <p>Diagrammes, fusion de code, structures de données, architecture réseau, …</p>
-                        <p>DevApps est également un exemple d'implémentation de différents patterns de conception tels que :
-                        <ul>
-                        <li>les commandes (internes / externes),</li>
-                        <li>l'historique (undo / redo),</li>
-                        <li>un concentrateur MCP pour l'IA,</li>
-                        <li>un moteur d'exécution asynchrone,</li>
-                        <li>unen séparation vue/modèle.</li>
-                        </ul>
-                        </p>
-                    </div>
-                    <div class="card-footer">
-                        <div class="badges">
-                            <img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white"
-                                alt="C#">
-                            <img src="https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dot-net&logoColor=white"
-                                alt=".NET">
-                            <img src="https://img.shields.io/badge/WPF-68217A?style=for-the-badge&logo=windows&logoColor=white"
-                                alt="WPF">
-                            <img src="https://img.shields.io/badge/Python-Embedded-3776AB?style=for-the-badge&logo=python&logoColor=white"
-                                alt="Python">
-                            <img height="28px" src="https://img.shields.io/badge/MCP-Compatible-FFFFFF?logoColor=white&logo=data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5Nb2RlbENvbnRleHRQcm90b2NvbDwvdGl0bGU+PHBhdGggZD0iTTE1LjY4OCAyLjM0M2EyLjU4OCAyLjU4OCAwIDAwLTMuNjEgMGwtOS42MjYgOS40NGEuODYzLjg2MyAwIDAxLTEuMjAzIDAgLjgyMy44MjMgMCAwMTAtMS4xOGw5LjYyNi05LjQ0YTQuMzEzIDQuMzEzIDAgMDE2LjAxNiAwIDQuMTE2IDQuMTE2IDAgMDExLjIwNCAzLjU0IDQuMyA0LjMgMCAwMTMuNjA5IDEuMThsLjA1LjA1YTQuMTE1IDQuMTE1IDAgMDEwIDUuOWwtOC43MDYgOC41MzdhLjI3NC4yNzQgMCAwMDAgLjM5M2wxLjc4OCAxLjc1NGEuODIzLjgyMyAwIDAxMCAxLjE4Ljg2My44NjMgMCAwMS0xLjIwMyAwbC0xLjc4OC0xLjc1M2ExLjkyIDEuOTIgMCAwMTAtMi43NTRsOC43MDYtOC41MzhhMi40NyAyLjQ3IDAgMDAwLTMuNTRsLS4wNS0uMDQ5YTIuNTg4IDIuNTg4IDAgMDAtMy42MDctLjAwM2wtNy4xNzIgNy4wMzQtLjAwMi4wMDItLjA5OC4wOTdhLjg2My44NjMgMCAwMS0xLjIwNCAwIC44MjMuODIzIDAgMDEwLTEuMThsNy4yNzMtNy4xMzNhMi40NyAyLjQ3IDAgMDAtLjAwMy0zLjUzN3oiPjwvcGF0aD48cGF0aCBkPSJNMTQuNDg1IDQuNzAzYS44MjMuODIzIDAgMDAwLTEuMTguODYzLjg2MyAwIDAwLTEuMjA0IDBsLTcuMTE5IDYuOTgyYTQuMTE1IDQuMTE1IDAgMDAwIDUuOSA0LjMxNCA0LjMxNCAwIDAwNi4wMTYgMGw3LjEyLTYuOTgyYS44MjMuODIzIDAgMDAwLTEuMTguODYzLjg2MyAwIDAwLTEuMjA0IDBsLTcuMTE5IDYuOTgyYTIuNTg4IDIuNTg4IDAgMDEtMy42MSAwIDIuNDcgMi40NyAwIDAxMC0zLjU0bDcuMTItNi45ODJ6Ij48L3BhdGg+PC9zdmc+"
-                                alt="MCP">
-                        </div>
-                        <div>
-                            <p><a href="https://github.com/Ace4teaM/DevApps">Voir le
-                                    dépôt</a></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-header">
-                        <img src="animate.png" />
-                    </div>
-                    <div class="card-header-title">
-                        <h3>Animate!</h3>
-                    </div>
-                    <div class="card-content">
-                        <p>Animate! est un outil de découpage et de visualisation en temps réel pour animer vos croquis.</p>
-                        <p>Vous dessinez vos croquis animés sur tablette et visualisez l'animation au fur de la progression.</p>
-                        <p>Contrairement aux outils traditionnels vous ne travaillez pas avec des calques puis jouez l'animation, vous jouez l'animation en continu et dessinez côte à côte vos croquis.</p>
-                    </div>
-                    <div class="card-footer">
-                        <div class="badges">
-                            <img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white"
-                                alt="C#">
-                            <img src="https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dot-net&logoColor=white"
-                                alt=".NET">
-                            <img src="https://img.shields.io/badge/WPF-68217A?style=for-the-badge&logo=windows&logoColor=white"
-                                alt="WPF">
-                            <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white"
-                                alt="OpenCV">
-                        </div>
-                        <div>
-                            <p><a href="https://github.com/Ace4teaM/Animate">Voir le dépôt</a></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-header">
-                        <img src="smartportal.png" />
-                    </div>
-                    <div class="card-header-title">
-                        <h3>Smart-Portal</h3>
-                    </div>
-                    <div class="card-content">
-                        <p>Ce
-                            projet
-                            vise à automatiser l'ouverture et la fermeture d'un portail via
-                            l'utilisation
-                            de smart-tag.</p>
-                        <p>Le
-                            principe
-                            est simple, le système arduino compatible BLE détecte à votre arrivé le SmartTag
-                            compatible
-                            présent sur vos vous ou votre voiture. En fonction de la présence (ou non) d'un
-                            obstacle le
-                            portail piloté par les entrées/sorties TOR active l'ouverture du portail ou
-                            portillon.</p>
-                        <p>Il
-                            s'agit
-                            d'un
-                            cas particulier mais tout à fait adaptable à d'autre situations.</p>
-                    </div>
-                    <div class="card-footer">
-                        <div class="badges">
-                            <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white"
-                                alt="C++">
-                            <img src="https://img.shields.io/badge/Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white"
-                                alt="Arduino">
-                        </div>
-                        <div>
-                            <p><a href="https://github.com/Ace4teaM/SmartPortal">Voir le
-                                    dépôt</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-header">
-                        <img src="jdg.png" alt="JDG contre la finance" />
-                    </div>
-                    <div class="card-header-title">
-                        <h3>&nbsp;</h3>
-                    </div>
-                    <div class="card-content">
-                        <p>Un fan-art mettant en scène Joueur du grenier dans un jeu Point&Click dans le style 90's
-                        </p>
-                        <p></p>
-                    </div>
-                    <div class="card-footer">
-                        <div class="badges">
-                            <img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white"
-                                alt="C#">
-                            <img src="https://img.shields.io/badge/Unity-000000?style=for-the-badge&logo=unity&logoColor=white"
-                                alt="Unity">
-                        </div>
-                        <div>
-                            <p><a href="https://github.com/Ace4teaM/PointClick">Voir le
-                                    dépôt</a>
-                                <img title="Désolé pour le moment c'est privé !"
-                                    src="https://img.shields.io/badge/EnDev-00A000" width="40" height="40" />
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-header">
-                        <img src="articles.png" />
-                    </div>
-                    <div class="card-header-title">
-                        <h3>Articles</h3>
-                    </div>
-                    <div class="card-content">
-                        <p>
-                            Quelques
-                            articles
-                            en vrac rédigé au fur et à mesure du temps.</p>
-                        <p>
-                            Présente
-                            quelques informations utiles au format Markdown.</p>
-                    </div>
-                    <div class="card-footer">
-                        <div class="badges">
-                            <img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white"
-                                alt="Markdown Badge">
-                        </div>
-                        <div>
-                            <p><a href="https://github.com/Ace4teaM/articles">Voir le
-                                    dépôt</a>
-                            </p>
-                            <p><a href="https://ace4team.github.io/articles/">Carte mentale</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
+            <div class="project-body">
+              <p class="project-category">Gestion de projets · Développement web</p>
+              <h3>Project-Hub</h3>
+              <p>Une application conçue pour organiser le travail autour d'un projet logiciel : structuration des fonctionnalités, ressources et livraisons versionnées.</p>
+              <p>L'intégration de GitHub relie la planification au suivi du code. Le projet permet aussi d'explorer une architecture de données souple, capable de représenter les entités et leurs relations.</p>
+              <p class="project-stack"><span class="tech-tag">JavaScript</span> <span class="tech-tag">Next.js</span> <span class="tech-tag">SQL</span> <span class="tech-tag">GitHub</span> <span class="tech-tag">Fly.io</span></p>
+              <div class="project-actions"><a class="project-link" href="https://projects-hub.fly.dev/" target="_blank" rel="noopener noreferrer">Découvrir l'application en ligne</a></div>
             </div>
-        </section>
-    </main>
-</div>
+          </article>
+
+          
+
+          <article class="project-card project-card-featured">
+            <div class="project-visual project-visual-image">
+              <img src="./devapps-title.png" alt="Identité visuelle du projet DevApps" loading="lazy">
+            </div>
+            <div class="project-body">
+              <p class="project-category">Architecture logicielle · Outils de conception</p>
+              <h3>DevApps</h3>
+              <p>Un environnement de conception non intrusif destiné à accompagner la création de systèmes d'information. Le principe : modéliser les besoins sous forme d'objets visuels et scriptables, sans imposer un modèle de données unique.</p>
+              <p>Les objets peuvent être réutilisés pour composer différentes vues d'un projet : diagrammes, structures de données ou architecture réseau. Le développement explore notamment les commandes, l'annulation et le rétablissement des actions, l'exécution asynchrone et l'intégration MCP.</p>
+              <p class="project-stack"><span class="tech-tag">C#</span> <span class="tech-tag">.NET</span> <span class="tech-tag">WPF</span> <span><img src="https://img.shields.io/badge/Python-Embedded-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python Intégré"></span> <span><img height="28px" src="https://img.shields.io/badge/MCP-Compatible-FFFFFF?logoColor=white&amp;logo=data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5Nb2RlbENvbnRleHRQcm90b2NvbDwvdGl0bGU+PHBhdGggZD0iTTE1LjY4OCAyLjM0M2EyLjU4OCAyLjU4OCAwIDAwLTMuNjEgMGwtOS42MjYgOS40NGEuODYzLjg2MyAwIDAxLTEuMjAzIDAgLjgyMy44MjMgMCAwMTAtMS4xOGw5LjYyNi05LjQ0YTQuMzEzIDQuMzEzIDAgMDE2LjAxNiAwIDQuMTE2IDQuMTE2IDAgMDExLjIwNCAzLjU0IDQuMyA0LjMgMCAwMTMuNjA5IDEuMThsLjA1LjA1YTQuMTE1IDQuMTE1IDAgMDEwIDUuOWwtOC43MDYgOC41MzdhLjI3NC4yNzQgMCAwMDAgLjM5M2wxLjc4OCAxLjc1NGEuODIzLjgyMyAwIDAxMCAxLjE4Ljg2My44NjMgMCAwMS0xLjIwMyAwbC0xLjc4OC0xLjc1M2ExLjkyIDEuOTIgMCAwMTAtMi43NTRsOC43MDYtOC41MzhhMi40NyAyLjQ3IDAgMDAwLTMuNTRsLS4wNS0uMDQ5YTIuNTg4IDIuNTg4IDAgMDAtMy42MDctLjAwM2wtNy4xNzIgNy4wMzQtLjAwMi4wMDItLjA5OC4wOTdhLjg2My44NjMgMCAwMS0xLjIwNCAwIC44MjMuODIzIDAgMDEwLTEuMThsNy4yNzMtNy4xMzNhMi40NyAyLjQ3IDAgMDAtLjAwMy0zLjUzN3oiPjwvcGF0aD48cGF0aCBkPSJNMTQuNDg1IDQuNzAzYS44MjMuODIzIDAgMDAwLTEuMTguODYzLjg2MyAwIDAwLTEuMjA0IDBsLTcuMTE5IDYuOTgyYTQuMTE1IDQuMTE1IDAgMDAwIDUuOSA0LjMxNCA0LjMxNCAwIDAwNi4wMTYgMGw3LjEyLTYuOTgyYS44MjMuODIzIDAgMDAwLTEuMTguODYzLjg2MyAwIDAwLTEuMjA0IDBsLTcuMTE5IDYuOTgyYTIuNTg4IDIuNTg4IDAgMDEtMy42MSAwIDIuNDcgMi40NyAwIDAxMC0zLjU0bDcuMTItNi45ODJ6Ij48L3BhdGg+PC9zdmc+" alt="MCP"></span></p>
+              <div class="project-actions"><a class="project-link" href="https://github.com/Ace4teaM/DevApps" target="_blank" rel="noopener noreferrer">Consulter le dépôt</a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual project-visual-news">
+              <div class="visual-caption">Projet de formation · Intelligence artificielle</div>
+              <div class="visual-wordmark">NEWS<br>FOUNDRY</div>
+              <div class="visual-subtitle">De l'actualité à la revue de presse</div>
+            </div>
+            <div class="project-body">
+              <p class="project-category">IA appliquée · Recherche d'informations</p>
+              <h3>News Foundry</h3>
+              <p>Un outil de revue de presse assistée par IA, conçu pour aider journalistes et indépendants à rechercher des actualités, affiner un sujet dans une conversation et produire une synthèse.</p>
+              <p>Le projet associe recherche d'articles, agents IA, API et interface web avec historique des échanges.</p>
+              <p class="project-stack"><span class="tech-tag">Python</span> <span class="tech-tag">FastAPI</span> <span class="tech-tag">PostgreSQL</span> <span class="tech-tag">Next.js</span> <span class="tech-tag">Pydantic AI</span></p>
+              <div class="project-actions"><a class="project-link" href="https://github.com/Ace4teaM/OCR-NewsFoundry" target="_blank" rel="noopener noreferrer">Consulter le dépôt GitHub</a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual project-visual-image">
+              <img src="./mescourses.png" alt="Aperçu de l'application Mes-Courses" loading="lazy">
+            </div>
+            <div class="project-body">
+              <p class="project-category">Application web · Usage quotidien</p>
+              <h3>Mes-Courses</h3>
+              <p>Une liste de courses partagée entre utilisateurs, accessible depuis un navigateur sur ordinateur ou sur mobile.</p>
+              <p>La synchronisation des données en ligne et hors ligne vise à rendre l'outil utilisable même lorsque la connexion est intermittente.</p>
+              <p class="project-stack"><span><img src="https://img.shields.io/badge/Vue.js-35495E?style=for-the-badge&amp;logo=vuedotjs&amp;logoColor=4FC08D" alt="Vue.js"></span> <span><img src="https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&amp;logo=node.js&amp;logoColor=white" alt="Node.js"></span></p>
+              <div class="project-actions"><a class="project-link" href="https://mescourses.fly.dev/" target="_blank" rel="noopener noreferrer">Ouvrir l'application</a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual project-visual-image">
+              <img src="./smartportal.png" alt="Illustration du projet Smart-Portal" loading="lazy">
+            </div>
+            <div class="project-body">
+              <p class="project-category">Systèmes embarqués · Automatisation</p>
+              <h3>Smart-Portal</h3>
+              <p>Un prototype de commande de portail basé sur la détection d'un équipement Bluetooth Low Energy.</p>
+              <p>Le système associe la présence d'un appareil, le contrôle d'obstacles et les entrées-sorties de commande, avec une logique transposable à d'autres équipements.</p>
+              <p class="project-stack"><span><img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=white" alt="C++"></span> <span><img src="https://img.shields.io/badge/Arduino-00979D?style=for-the-badge&amp;logo=arduino&amp;logoColor=white" alt="Arduino"></span> <span class="tech-tag">BLE</span></p>
+              <div class="project-actions"><a class="project-link" href="https://github.com/Ace4teaM/SmartPortal" target="_blank" rel="noopener noreferrer">Consulter le dépôt</a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual project-visual-image">
+              <img src="./animate.png" alt="Aperçu du projet Animate!" loading="lazy">
+            </div>
+            <div class="project-body">
+              <p class="project-category">Application de bureau · Création graphique</p>
+              <h3>Animate!</h3>
+              <p>Un outil de création d'animations à partir de croquis réalisés sur tablette. L'animation est visualisée en continu, au fur et à mesure du dessin.</p>
+              <p>Cette approche permet de travailler directement sur la progression du mouvement plutôt que d'alterner systématiquement édition et lecture.</p>
+              <p class="project-stack"><span class="tech-tag">C#</span> <span class="tech-tag">.NET</span> <span class="tech-tag">WPF</span> <span><img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&amp;logo=opencv&amp;logoColor=white" alt="OpenCV"></span></p>
+              <div class="project-actions"><a class="project-link" href="https://github.com/Ace4teaM/Animate" target="_blank" rel="noopener noreferrer">Consulter le dépôt</a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual project-visual-image">
+              <img src="./jdg.png" alt="Illustration du jeu point-and-click JDG contre la finance" loading="lazy">
+            </div>
+            <div class="project-body">
+              <p class="project-category">Jeu vidéo · Projet personnel</p>
+              <h3>JDG contre la finance</h3>
+              <p>Une expérimentation de jeu d'aventure point-and-click, inspirée des jeux des années 1990 et prenant la forme d'un fan-art autour du Joueur du Grenier.</p>
+              <p class="project-stack"><span class="tech-tag">C#</span> <span><img src="https://img.shields.io/badge/Unity-000000?style=for-the-badge&amp;logo=unity&amp;logoColor=white" alt="Unity"></span></p>
+              <div class="project-actions"><a class="project-link" href="https://github.com/Ace4teaM/PointClick" target="_blank" rel="noopener noreferrer">Consulter le dépôt</a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual project-visual-image">
+              <img src="./articles.png" alt="Illustration de la collection d'articles techniques" loading="lazy">
+            </div>
+            <div class="project-body">
+              <p class="project-category">Documentation · Partage de connaissances</p>
+              <h3>Articles techniques</h3>
+              <p>Des notes et articles consacrés à différents sujets informatiques, rédigés au fil des expérimentations et des projets.</p>
+              <p class="project-stack"><span><img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&amp;logo=markdown&amp;logoColor=white" alt="Markdown Badge"></span> <span class="tech-tag">Documentation</span></p>
+              <div class="project-actions"><a class="project-link" href="https://ace4team.github.io/articles/">Consulter les articles</a><a class="project-link project-link-secondary" href="https://github.com/Ace4teaM/articles" target="_blank" rel="noopener noreferrer">Dépôt GitHub</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="parcours" aria-labelledby="parcours-titre">
+      <div class="journey">
+        <div>
+          <p class="eyebrow">Parcours</p>
+          <h2 id="parcours-titre">Une expérience au croisement du logiciel et du terrain</h2>
+          <p>Mes expériences en informatique industrielle, supervision, réseau et développement d'applications métiers m'ont conduit à travailler sur des systèmes concrets et sur leurs usages quotidiens.</p>
+          <p>Une formation récente en conception et développement de solutions IA complète ce parcours, avec une attention particulière portée à l'intégration de ces technologies dans les processus existants.</p>
+        </div>
+        <div class="journey-action">
+          <p>Pour retrouver les expériences professionnelles, les missions et les compétences détaillées :</p>
+          <a class="button button-dark" href="./CV/">Consulter le CV détaillé</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Échanger autour d'un projet</h2>
+        <p>Développement logiciel, outils métiers, intégration de données ou intelligence artificielle.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/thomas-auguey-70231b170" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn"></a>
+        <a href="https://github.com/Ace4teaM" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub"></a>
+        <a href="./CV/">Curriculum vitæ</a>
+      </div>
+    </div>
+    <p class="footer-credit">Thomas AUGUEY · Portfolio</p>
+  </footer>
 </body>
-
 </html>
