@@ -1,4 +1,4 @@
-const items = document.querySelectorAll("[data-filter]");
+const items = document.querySelectorAll("[data-filter], [data-hide-general]");
 const { jsPDF } = window.jspdf;
 let curCategory = "general";
 const profiles = {
@@ -98,7 +98,10 @@ function filter(category)
     document.querySelector("#title").textContent = profiles[category].title;
     document.querySelector("#profile-summary").textContent = profiles[category].summary;
     items.forEach(el => {
-        el.classList.toggle("hidden", category !== "general" && !el.dataset.filter.split(/\s+/).includes(category));
+        const hidden = category === "general"
+            ? el.dataset.hideGeneral === "true"
+            : Boolean(el.dataset.filter) && !el.dataset.filter.split(/\s+/).includes(category);
+        el.classList.toggle("hidden", hidden);
     });
 }
 
