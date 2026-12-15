@@ -92,15 +92,28 @@ body.print { margin: 0; padding: 0; background: white; }
         box-shadow: none;
     }
     .print-first {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 54mm;
-        grid-template-areas: "header header" "main aside";
-        gap: 4mm;
+        display: block;
+        position: relative;
     }
-    .print-first header { padding-bottom: 3mm; }
+    .print-first header {
+        display: block;
+        padding-bottom: 3mm;
+        margin-bottom: 4mm;
+        break-after: avoid;
+    }
+    .print-first main {
+        display: block;
+        margin-right: 58mm;
+    }
+    .print-first aside {
+        float: right;
+        width: 54mm;
+        padding: 3mm;
+        margin: 0 0 3mm 4mm;
+    }
+    .print-first::after { content: ""; display: block; clear: both; }
     .print-first .experience { margin-bottom: 2mm; }
     .print-first main ul { line-height: 1.25; }
-    .print-first aside { padding: 3mm; }
     .print-second {
         display: block;
         break-before: page;
