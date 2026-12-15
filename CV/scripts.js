@@ -53,6 +53,9 @@ function getData()
         email: document.querySelector("#email").innerText,
         phone: document.querySelector("#phone").innerText,
         location: document.querySelector("#location").innerText,
+        links: Array.from(document.querySelectorAll(".coordonnees a")).map(a => a.href),
+        certifications: Array.from(document.querySelectorAll("#certificats p")).map(p => p.innerText.trim()),
+        languages: Array.from(document.querySelectorAll("#langues > div")).filter(el => el.querySelector("h2")).map(el => ({ language: el.querySelector("h2").innerText, level: el.querySelector("p").innerText })),
 
         hardkills: Array.from(document.querySelectorAll("#hardkills li:not(.hidden)")).map(span => span.innerText.trim()),
         softkills: Array.from(document.querySelectorAll("#softkills li:not(.hidden)")).map(span => span.innerText.trim()),
@@ -135,12 +138,13 @@ document.querySelector("#btn-to-pdf").addEventListener("click", async (e)=>{
     try{
         document.querySelector("body").classList.add("print");
 
-        const data = getData();
-        
+        showHiddenData();
+        await document.fonts.ready;
         const element = document.getElementById("page");
 
         const options = {
-            margin:       0,
+            margin:       [5, 0, 5, 0],
+            pagebreak:    { mode: ['css'], avoid: ['.experience', '.etude', '.project'] },
             filename:     `CV_Thomas_AUGUEY_${curCategory}.pdf`,
             image:        { type: 'jpeg', quality: 0.98 },
             html2canvas:  { scale: 2 },
@@ -168,10 +172,10 @@ document.querySelector("#btn-to-pdf-ats").addEventListener("click", (e)=>{
         creator: 'https://ace4team.github.io/'
     });
 
-    let y = 10;
-    const lineHeight = 7;
-    const sectionSpacing = 10;
-    const bulletIndent = 10;
+    let y = 12;
+    const lineHeight = 4.8;
+    const sectionSpacing = 3;
+    const bulletIndent = 4;
     const pageHeight = 297; // A4 en mm
 
     function addLine(text, indent = 0, fontStyle = "normal") {
@@ -200,10 +204,11 @@ document.querySelector("#btn-to-pdf-ats").addEventListener("click", (e)=>{
     y += sectionSpacing;
 
     // Contact
-    doc.setFontSize(12);
+    doc.setFontSize(10);
     addLine(`Email: ${data.email}`);
     addLine(`Téléphone: ${data.phone}`);
     addLine(`Adresse: ${data.location}`);
+    data.links.forEach(link => addLine(link));
     y += sectionSpacing;
 
     // Hard Skills
@@ -221,7 +226,7 @@ document.querySelector("#btn-to-pdf-ats").addEventListener("click", (e)=>{
     data.experience.forEach(exp => {
         addLine(`${exp.role}`, 0, "bold");
         addLine(`${exp.company}`, 0, "bold");
-        exp.date.split("\n").forEach(line => addLine(line));
+        addLine(exp.date.replace(/\s+/g, " "));
         exp.bullets.forEach(b => addLine(`- ${b}`, bulletIndent));
         if (exp.technologies) addLine(exp.technologies);
         y += sectionSpacing;
@@ -244,11 +249,17 @@ document.querySelector("#btn-to-pdf-ats").addEventListener("click", (e)=>{
     data.education.forEach(ed => {
         addLine(`${ed.diploma}`, 0, "bold");
         addLine(`${ed.school}`, 0, "bold");
-        addLine(ed.year);
+        addLine(ed.year.replace(/\s+/g, " "));
         ed.bullets.forEach(b => addLine(`- ${b}`, bulletIndent));
         if (ed.technologies) addLine(ed.technologies);
         y += sectionSpacing;
     });
+
+    addLine("Certifications :", 0, "bold");
+    data.certifications.forEach(cert => addLine(cert.replace(/\s+/g, " "), bulletIndent));
+    y += sectionSpacing;
+    addLine("Langues :", 0, "bold");
+    data.languages.forEach(lang => addLine(`${lang.language} : ${lang.level}`, bulletIndent));
 
     const blob = doc.output("blob");
 
