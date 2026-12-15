@@ -57,11 +57,18 @@ function getData()
         hardkills: Array.from(document.querySelectorAll("#hardkills li:not(.hidden)")).map(span => span.innerText.trim()),
         softkills: Array.from(document.querySelectorAll("#softkills li:not(.hidden)")).map(span => span.innerText.trim()),
 
+        projects: Array.from(document.querySelectorAll("#projects:not(.hidden) .project")).map(elm => ({
+            title: elm.querySelector("h2").innerText,
+            context: elm.querySelector("p").innerText,
+            bullets: Array.from(elm.querySelectorAll("li:not(.hidden)")).map(li => li.innerText.trim()),
+            technologies: elm.querySelector(".technologies")?.innerText ?? ""
+        })),
         experience: Array.from(document.querySelectorAll(".experience:not(.hidden)")).map(elm =>
             ({
             role: elm.querySelector("h2").innerText,
             company: elm.querySelector("p").innerText,
             date: elm.querySelector(".date").innerText,
+            technologies: elm.querySelector(".technologies")?.innerText ?? "",
             bullets: Array.from(elm.querySelectorAll("li:not(.hidden)")).map(span => span.innerText.trim())
             })
         ),
@@ -71,6 +78,7 @@ function getData()
             diploma: elm.querySelector("h2").innerText,
             school: elm.querySelector("p").innerText,
             year: elm.querySelector(".date").innerText,
+            technologies: elm.querySelector(".technologies")?.innerText ?? "",
             bullets: Array.from(elm.querySelectorAll("li:not(.hidden)")).map(span => span.innerText.trim())
             })
         ),
@@ -214,8 +222,20 @@ document.querySelector("#btn-to-pdf-ats").addEventListener("click", (e)=>{
         addLine(`${exp.company}`, 0, "bold");
         exp.date.split("\n").forEach(line => addLine(line));
         exp.bullets.forEach(b => addLine(`- ${b}`, bulletIndent));
+        if (exp.technologies) addLine(exp.technologies);
         y += sectionSpacing;
     });
+
+    if (data.projects.length) {
+        addLine("Projets de formation :", 0, "bold");
+        data.projects.forEach(project => {
+            addLine(project.title, 0, "bold");
+            addLine(project.context);
+            project.bullets.forEach(b => addLine(`- ${b}`, bulletIndent));
+            if (project.technologies) addLine(project.technologies);
+            y += sectionSpacing;
+        });
+    }
 
     // Education
     addLine("Formation :", 0, "bold");
@@ -224,6 +244,7 @@ document.querySelector("#btn-to-pdf-ats").addEventListener("click", (e)=>{
         addLine(`${ed.school}`, 0, "bold");
         addLine(ed.year);
         ed.bullets.forEach(b => addLine(`- ${b}`, bulletIndent));
+        if (ed.technologies) addLine(ed.technologies);
         y += sectionSpacing;
     });
 
