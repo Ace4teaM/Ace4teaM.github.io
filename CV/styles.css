@@ -119,8 +119,8 @@ body.print { margin: 0; padding: 0; background: white; }
         font-size: 8.5pt;
         line-height: 1.2;
     }
-    .print-first aside > div + div { margin-top: 2mm; }
-    .print-first aside h1 { font-size: 11pt; margin-bottom: 1.5mm; }
+    .print-first aside > div + div { margin-top: 3mm; }
+    .print-first aside h1 { font-size: 11pt; margin-bottom: 2mm; }
     .print-first aside .certificats p + p { margin-top: 1mm; }
     .print-first aside p, .print-first aside a { line-height: 1.2; }
     /* Compact skills without changing the screen layout or removing content. */
@@ -132,7 +132,7 @@ body.print { margin: 0; padding: 0; background: white; }
         padding-left: 3mm;
     }
     .print-first #hardkills li + li,
-    .print-first #softkills li + li { margin-top: 0.15mm; }
+    .print-first #softkills li + li { margin-top: 0.3mm; }
     .print-first #softkills {
         list-style: none;
         padding-left: 0;
@@ -143,7 +143,7 @@ body.print { margin: 0; padding: 0; background: white; }
     }
     .print-first #softkills li { margin: 0; }
     .print-first #softkills li:not(:last-child)::after { content: " ·"; }
-    .print-first aside h2 { margin: 1mm 0 0.5mm; }
+    .print-first aside h2 { margin: 1.5mm 0 0.8mm; }
     .print-first .experience { margin-bottom: 2mm; }
     .print-first main ul { line-height: 1.25; }
     .print-second {
