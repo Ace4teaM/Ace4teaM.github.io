@@ -1,7 +1,25 @@
-const items = document.querySelectorAll('[data-filter~="general"], [data-filter~="web"], [data-filter~="desktop"], [data-filter~="autom"]');
+const items = document.querySelectorAll("[data-filter]");
 const { jsPDF } = window.jspdf;
 let curCategory = "general";
-console.log(items)
+const profiles = {
+    general: {
+        title: "Informaticien – Développement et intégration de solutions numériques",
+        summary: "Informaticien polyvalent, fort d’une expérience en développement logiciel et en informatique industrielle. Je conçois et intègre des outils adaptés aux besoins des utilisateurs, avec une spécialisation récente en intelligence artificielle."
+    },
+    development: {
+        title: "Développeur logiciel – Applications et outils métiers",
+        summary: "Mon parcours associe développement d’applications, gestion des données et intégration de systèmes. Je privilégie les solutions utiles aux utilisateurs, de l’analyse des besoins à la réalisation."
+    },
+    industrial: {
+        title: "Informaticien industriel – Logiciels et intégration IT/OT",
+        summary: "Fort d’une expérience des environnements industriels, j’interviens sur les logiciels métiers, la supervision, les réseaux et la communication entre systèmes de production."
+    },
+    ai: {
+        title: "Développeur – Intégration de solutions IA",
+        summary: "Informaticien expérimenté, récemment formé à la conception d’applications intégrant l’intelligence artificielle. Je souhaite mettre ces compétences au service de l’automatisation des processus et des besoins métiers."
+    }
+};
+
 function download(blob, filename)
 {
     // Créer une URL temporaire
@@ -31,11 +49,12 @@ function getData()
     return {
         name: document.querySelector("#name").innerText,
         title: document.querySelector("#title").innerText,
+        summary: document.querySelector("#profile-summary").innerText,
         email: document.querySelector("#email").innerText,
         phone: document.querySelector("#phone").innerText,
         location: document.querySelector("#location").innerText,
 
-        hardkills: Array.from(document.querySelectorAll("#hardkills li span:not(.hidden)")).map(span => span.innerText.trim()),
+        hardkills: Array.from(document.querySelectorAll("#hardkills li:not(.hidden)")).map(span => span.innerText.trim()),
         softkills: Array.from(document.querySelectorAll("#softkills li:not(.hidden)")).map(span => span.innerText.trim()),
 
         experience: Array.from(document.querySelectorAll(".experience:not(.hidden)")).map(elm =>
@@ -43,7 +62,7 @@ function getData()
             role: elm.querySelector("h2").innerText,
             company: elm.querySelector("p").innerText,
             date: elm.querySelector(".date").innerText,
-            bullets: Array.from(elm.querySelectorAll("li")).map(span => span.innerText.trim())
+            bullets: Array.from(elm.querySelectorAll("li:not(.hidden)")).map(span => span.innerText.trim())
             })
         ),
 
@@ -52,7 +71,7 @@ function getData()
             diploma: elm.querySelector("h2").innerText,
             school: elm.querySelector("p").innerText,
             year: elm.querySelector(".date").innerText,
-            bullets: Array.from(elm.querySelectorAll("li")).map(span => span.innerText.trim())
+            bullets: Array.from(elm.querySelectorAll("li:not(.hidden)")).map(span => span.innerText.trim())
             })
         ),
     }
@@ -60,22 +79,14 @@ function getData()
 
 function filter(category)
 {
+    if (!Object.hasOwn(profiles, category)) return;
     document.querySelector(`#btn-filter-${curCategory}`).classList.remove("button--selected");
     document.querySelector(`#btn-filter-${category}`).classList.add("button--selected");
-
-    curCategory = category
-
-    if(category === "general")
-    {
-        items.forEach(el =>el.classList.remove("hidden"));
-        return;
-    }
+    curCategory = category;
+    document.querySelector("#title").textContent = profiles[category].title;
+    document.querySelector("#profile-summary").textContent = profiles[category].summary;
     items.forEach(el => {
-        if (el.dataset.filter === undefined || el.dataset.filter.split(" ").map(s => s.trim()).find((e)=>e === category) !== undefined ) {
-            el.classList.remove("hidden");
-        } else {
-            el.classList.add("hidden");
-        }
+        el.classList.toggle("hidden", category !== "general" && !el.dataset.filter.split(/\s+/).includes(category));
     });
 }
 
@@ -94,21 +105,10 @@ window.addEventListener("afterprint", () => {
   document.querySelector("body").classList.remove("print");
 })
 
-document.querySelector("#btn-filter-general").addEventListener("click", (e)=>{
-    filter("general")
-})
-
-document.querySelector("#btn-filter-web").addEventListener("click", (e)=>{
-    filter("web")
-})
-
-document.querySelector("#btn-filter-desktop").addEventListener("click", (e)=>{
-    filter("desktop")
-})
-
-document.querySelector("#btn-filter-autom").addEventListener("click", (e)=>{
-    filter("autom")
-})
+Object.keys(profiles).forEach(category => {
+    document.querySelector(`#btn-filter-${category}`).addEventListener("click", () => filter(category));
+});
+filter("general");
 
 document.querySelector("#btn-to-json").addEventListener("click", (e)=>{
     const data = getData();
@@ -122,7 +122,7 @@ document.querySelector("#btn-to-json").addEventListener("click", (e)=>{
     download(blob, `CV_Thomas_AUGUEY_${curCategory}.json`);
 })
 
-document.querySelector("#btn-to-pdf").addEventListener("click", (e)=>{
+document.querySelector("#btn-to-pdf").addEventListener("click", async (e)=>{
     try{
         document.querySelector("body").classList.add("print");
 
@@ -138,7 +138,7 @@ document.querySelector("#btn-to-pdf").addEventListener("click", (e)=>{
             jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
         };
 
-        html2pdf().set(options).from(element).save();
+        await html2pdf().set(options).from(element).save();
     }
     finally
     {
@@ -171,8 +171,14 @@ document.querySelector("#btn-to-pdf-ats").addEventListener("click", (e)=>{
         y = 10;
         }
         doc.setFont(undefined, fontStyle);
-        doc.text(text, 10 + indent, y);
-        y += lineHeight;
+        for (const line of doc.splitTextToSize(text, 190 - indent)) {
+            if (y + lineHeight > pageHeight - 10) {
+                doc.addPage();
+                y = 10;
+            }
+            doc.text(line, 10 + indent, y);
+            y += lineHeight;
+        }
     }
 
     // Nom et titre
@@ -180,6 +186,8 @@ document.querySelector("#btn-to-pdf-ats").addEventListener("click", (e)=>{
     addLine(data.name, 0, "bold");
     doc.setFontSize(14);
     addLine(data.title);
+    doc.setFontSize(11);
+    addLine(data.summary);
     y += sectionSpacing;
 
     // Contact
