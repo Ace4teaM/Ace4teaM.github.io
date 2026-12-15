@@ -34,9 +34,9 @@
         <div class="filters">
             <div>
                 <button id="btn-filter-general" class="button button--selected">Général</button>
-                <button id="btn-filter-web" class="button">Développement Web</button>
-                <button id="btn-filter-desktop" class="button">Développement Système</button>
-                <button id="btn-filter-autom" class="button">Réseau et Automatisme</button>
+                <button id="btn-filter-development" class="button">Développement logiciel</button>
+                <button id="btn-filter-industrial" class="button">Informatique industrielle</button>
+                <button id="btn-filter-ai" class="button">Intelligence artificielle</button>
             </div>
             <p class="info">Choisissez un profil pour mettre en avant les compétences liées à une spécialisation</p>
         </div>
@@ -54,6 +54,7 @@
             <div class="header">
                 <h1 id="name">Thomas AUGUEY</h1>
                 <h2 id="title">Informaticien – Développement et intégration de solutions numériques</h2>
+                <p id="profile-summary">Informaticien polyvalent, fort d’une expérience en développement logiciel et en informatique industrielle. Je conçois et intègre des outils adaptés aux besoins des utilisateurs, avec une spécialisation récente en intelligence artificielle.</p>
             </div>
         </header>
         <aside>
@@ -91,19 +92,19 @@
             </div>
             <div class="competences">
                 <h1><i class="fa-solid fa-bolt"></i>Compétences</h1>
-                <h2>Hard Skills:</h2>
+                <h2>Compétences techniques</h2>
                 <ul id="hardkills">
-                    <li data-filter="desktop web">Programmation objet</li>
-                    <li>Base de données</li>
-                    <li data-filter="desktop web">Méthode Merise</li>
-                    <li data-filter="web">Full-Stack Framework</li>
-                    <li data-filter="web">API REST</li>
-                    <li data-filter="desktop">Programmation système</li>
-                    <li data-filter="autom">Intégration supervision</li>
-                    <li data-filter="autom">Programmation automate</li>
-                    <li data-filter="autom">Réseau</li>
+                    <li>Conception et développement d’applications</li>
+                    <li>Gestion et exploitation des données</li>
+                    <li>Analyse des besoins et intégration de systèmes</li>
+                    <li data-filter="development ai">Applications web et API</li>
+                    <li data-filter="development industrial">Développement de logiciels métiers</li>
+                    <li data-filter="industrial">Supervision et réseaux industriels</li>
+                    <li data-filter="industrial">Diagnostic et support informatique</li>
+                    <li data-filter="ai development">Intégration de services IA</li>
+                    <li data-filter="ai">Agents IA et recherche documentaire augmentée</li>
                 </ul>
-                <h2>Soft Skills:</h2>
+                <h2>Qualités professionnelles</h2>
                 <ul id="softkills">
                     <li>Communication</li>
                     <li>Autonomie</li>
@@ -111,8 +112,7 @@
                     <li>Résolution de problèmes</li>
                     <li>Travail en équipe</li>
                     <li>Adaptabilité</li>
-                    <li data-filter="autom">Habilitation électrique</li>
-                    <li>SST, Extincteur</li>
+                    
                 </ul>
             </div>
             <div class="langues">
@@ -133,17 +133,17 @@
         <main>
             <div id="experiences" class="experiences page-break">
                 <h1><i class="fa-solid fa-clipboard-check"></i>Expériences</h1>
-                <section class="experience" data-filter="desktop autom">
+                <section class="experience">
                     <h2><i class="point"></i>Réseaux informatiques industriels</h2>
                     <p>ISIGNY-SAINTE-MÈRE, Isigny-sur-mer</p>
                     <span class="date"><span>CDI</span><BR />05/2023 à 09/2025<BR /><strong>2 ANS</strong></span>
                     <ul>
                         <li>Développement d’une solution d’inventaire du matériel (application de bureau <span class="tag">.NET/WPF</span>, Mobile <span class="tag">.NET/Xamarin</span>, BDD <span class="tag">SQL Server</span>)</li>
-                        <li data-filter="autom">Intégration de systèmes de supervision <span class="tag">Visionner</span></li>
-                        <li data-filter="autom">Administration des équipements réseau <span class="tag">Huawei S57</span>, passerelle <span class="tag">Fortinet</span></li>
-                        <li data-filter="autom">Mise en place d’une supervision du réseau <span class="tag">PRTG</span></li>
-                        <li data-filter="autom">Documentation de l’architecture logique et physique du réseau</li>
-                        <li data-filter="autom">Assistance aux utilisateurs et aux automaticiens sur les systèmes informatiques</li>
+                        <li data-filter="industrial">Intégration de systèmes de supervision <span class="tag">Visionner</span></li>
+                        <li data-filter="industrial">Administration des équipements réseau <span class="tag">Huawei S57</span>, passerelle <span class="tag">Fortinet</span></li>
+                        <li data-filter="industrial">Mise en place d’une supervision du réseau <span class="tag">PRTG</span></li>
+                        <li data-filter="industrial">Documentation de l’architecture logique et physique du réseau</li>
+                        <li data-filter="industrial">Assistance aux utilisateurs et aux automaticiens sur les systèmes informatiques</li>
                     </ul>
                     <div class="note">
                         <p>Issu du monde industriel, j’ai intégré cette entreprise sur un poste polyvalent,
@@ -158,7 +158,7 @@
                     </div>
                 </section>
 
-                <section class="experience" data-filter="web">
+                <section class="experience">
                     <h2><i class="point"></i>Développeur Web</h2>
                     <p>LECAPITAINE, Saint Lô</p>
                     <span class="date"><span>CDI</span><BR />01/2023 à 03/2023<BR /><strong>3 MOIS</strong></span>
@@ -177,14 +177,14 @@
                     </div>
                 </section>
 
-                <section class="experience" data-filter="autom desktop">
+                <section class="experience">
                     <h2><i class="point"></i>Développeur Automatisme industriel</h2>
                     <p>ASPI (SIT), Saint Lô</p>
                     <span class="date"><span>CDI</span><BR />03/2014 à 12/2022<BR /><strong>9 ANS</strong></span>
                     <ul>
                         <li>Reprise et évolution du logiciel de supervision <strong>Visionner</strong> <span class="tag">C++/MFC</span> <span class="tag">OPC</span></li>
                         <li>Conception d’outils métiers pour la gestion des recettes, des données et de la traçabilité <span class="tag">WPF</span> <span class="tag">.NET</span> <span class="tag">Sql Server</span></li>
-                        <li data-filter="autom">Programmation automates Schneider <span class="tag">Ladder/Structured Text</span> <span class="tag">Modicon</span><span class="tag">Unity</span> <span class="tag">Control-Expert</span></li>
+                        <li data-filter="industrial">Programmation automates Schneider <span class="tag">Ladder/Structured Text</span> <span class="tag">Modicon</span><span class="tag">Unity</span> <span class="tag">Control-Expert</span></li>
                         <li>Intégration et mise en service de systèmes de supervision <span class="tag">WSP</span> <span class="tag">GP-Pro</span> <span class="tag">TIA</span> <span class="tag">InTouch</span> ...</li>
                     </ul>
                     <div class="note">
@@ -208,7 +208,7 @@
                     </div>
                 </section>
 
-                <section class="experience" data-filter="desktop">
+                <section class="experience">
                     <h2><i class="point"></i>Développeur Logiciel</h2>
                     <p>QUERTECH INGENIERIE, Caen</p>
                     <span class="date"><span>Stage</span><BR />10/2012 à 12/2012<BR /><strong>2 MOIS</strong></span>
@@ -224,7 +224,7 @@
                     </div>
                 </section>
 
-                <section class="experience" data-filter="web">
+                <section class="experience">
                     <h2><i class="point"></i>Développeur Web</h2>
                     <p>ID-INFORMATIK, Cherbourg</p>
                     <span class="date"><span>Entrepreneur</span><BR />01/2010 à 01/2012<BR /><strong>2 ANS</strong></span>
@@ -238,7 +238,7 @@
                     </div>
                 </section>
                 
-                <section class="experience" data-filter="web">
+                <section class="experience">
                     <h2><i class="point"></i>Webmaster</h2>
                     <p>KALINKA, Cherbourg</p>
                     <span class="date"><span>CDD</span><BR />08/2007 à 11/2007<BR /><strong>3 MOIS</strong></span>
@@ -254,7 +254,7 @@
             </div>
             <div id="studies" class="etudes page-break">
                 <h1><i class="fa-solid fa-graduation-cap"></i>Formations</h1>
-                <section class="etude" data-filter="web desktop">
+                <section class="etude" data-filter="development industrial ai">
                     <h2><i class="point"></i>Formation Concepteur-Développeur IA</h2>
                     <p>OpenClassrooms, À Distance</p>
                     <span class="date">11/2025 à maintenant<BR /><strong>1 AN</strong></span>
@@ -268,7 +268,7 @@
                     </ul>
                 </section>
                 
-                <section class="etude" data-filter="autom">
+                <section class="etude" data-filter="industrial">
                     <h2><i class="point"></i>Formation Wonderware AppServer</h2>
                     <p>Wonderware, Lyon</p>
                     <span class="date">11/2017<BR /><strong>2 SEM</strong></span>
@@ -278,7 +278,7 @@
                     </ul>
                 </section>
                 
-                <section class="etude" data-filter="autom">
+                <section class="etude" data-filter="industrial">
                     <h2><i class="point"></i>Formation PC Vue</h2>
                     <p>ARC Informatique, Saint-Lô</p>
                     <span class="date">03/2016<BR /><strong>1 SEM</strong></span>
@@ -287,7 +287,7 @@
                     </ul>
                 </section>
                 
-                <section class="etude" data-filter="autom">
+                <section class="etude" data-filter="industrial">
                     <h2><i class="point"></i>Formation Progiciel GSI</h2>
                     <p>Ordinal Software, Antony</p>
                     <span class="date">06/2014<BR /><strong>4 JR</strong></span>
@@ -296,7 +296,7 @@
                     </ul>
                 </section>
 
-                <section class="etude" data-filter="web desktop">
+                <section class="etude" data-filter="development industrial ai">
                     <h2><i class="point"></i>Formation Développeur logiciel</h2>
                     <p>AFPA, Caen</p>
                     <span class="date">01/2012 à 09/2012<BR /><strong>9 MOIS</strong></span>
