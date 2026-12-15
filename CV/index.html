@@ -14,7 +14,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thomas AUGUEY - Développeur Full Stack</title>
+    <title>Thomas AUGUEY - Informaticien</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;700&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="styles.css">
     <script src="./scripts.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
 </head>
 
 <body>
@@ -34,16 +34,17 @@
         <div class="filters">
             <div>
                 <button id="btn-filter-general" class="button button--selected">Général</button>
-                <button id="btn-filter-web" class="button">Développement Web</button>
-                <button id="btn-filter-desktop" class="button">Développement Système</button>
-                <button id="btn-filter-autom" class="button">Réseau et Automatisme</button>
+                <button id="btn-filter-development" class="button">Développement logiciel</button>
+                <button id="btn-filter-industrial" class="button">Informatique industrielle</button>
+                <button id="btn-filter-ai" class="button">Intelligence artificielle</button>
             </div>
-            <p class="info">Choisissez  un filtrage pour mettre en avant mes compétences liés à une spécialisation</p>
+            <p class="info">Choisissez un profil pour mettre en avant les compétences liées à une spécialisation</p>
         </div>
         <div class="downloads">
             <span>Télécharger la version PDF</span>
             <div>
-                <button class="button button--download pdf" id="btn-to-pdf"><span>PDF</span></button>
+                <button class="button button--download pdf" id="btn-to-pdf"><span>PDF (imprimer)</span></button>
+                <button class="button button--download" id="btn-download-pdf">Télécharger le PDF</button>
                 <button class="button button--download" id="btn-to-pdf-ats">PDF (ATS-friendly)</button>
                 <button class="button button--download" id="btn-to-json">JSON</button>
             </div>
@@ -51,15 +52,17 @@
     </div>
     <div id="page" class="page-a4">
         <header>
-            <div class="header">
-                <h1 id="name">Thomas AUGUEY</h1>
-                <h2 id="title">Technicien Informatique industriel</h2>
-            </div>
-        </header>
-        <aside>
             <div class="logo">
                 <img src="photo2.png" alt="photo">
             </div>
+            <div class="header">
+                <h1 id="name">Thomas AUGUEY</h1>
+                <h2 id="title">Informaticien – Développement et intégration de solutions numériques</h2>
+                <p id="profile-summary">Informaticien polyvalent, fort d’une expérience en développement logiciel et en informatique industrielle. Je conçois et intègre des outils adaptés aux besoins des utilisateurs, avec une spécialisation récente en intelligence artificielle.</p>
+            </div>
+        </header>
+        <aside>
+            
             <div class="coordonnees">
                 <h1><i class="fa-solid fa-location-pin"></i>Coordonnées</h1>
                 <section>
@@ -91,19 +94,19 @@
             </div>
             <div class="competences">
                 <h1><i class="fa-solid fa-bolt"></i>Compétences</h1>
-                <h2>Hard Skills:</h2>
+                <h2>Compétences techniques</h2>
                 <ul id="hardkills">
-                    <li data-filter="desktop web">Programmation objet</li>
-                    <li>Base de données</li>
-                    <li data-filter="desktop web">Méthode Merise</li>
-                    <li data-filter="web">Full-Stack Framework</li>
-                    <li data-filter="web">API REST</li>
-                    <li data-filter="desktop">Programmation système</li>
-                    <li data-filter="autom">Intégration supervision</li>
-                    <li data-filter="autom">Programmation automate</li>
-                    <li data-filter="autom">Réseau</li>
+                    <li>Conception et développement d’applications</li>
+                    <li>Gestion et exploitation des données</li>
+                    <li>Analyse des besoins et intégration de systèmes</li>
+                    <li data-filter="development ai">Applications web et API</li>
+                    <li data-filter="development industrial">Développement de logiciels métiers</li>
+                    <li data-filter="industrial">Supervision et réseaux industriels</li>
+                    <li data-filter="industrial">Diagnostic et support informatique</li>
+                    <li data-filter="ai development">Intégration de services IA</li>
+                    <li data-filter="ai">Agents IA et recherche documentaire augmentée</li>
                 </ul>
-                <h2>Soft Skills:</h2>
+                <h2>Qualités professionnelles</h2>
                 <ul id="softkills">
                     <li>Communication</li>
                     <li>Autonomie</li>
@@ -111,8 +114,7 @@
                     <li>Résolution de problèmes</li>
                     <li>Travail en équipe</li>
                     <li>Adaptabilité</li>
-                    <li data-filter="autom">Habilitation electrique</li>
-                    <li>SST, Extincteur</li>
+                    
                 </ul>
             </div>
             <div class="langues">
@@ -132,19 +134,21 @@
         </aside>
         <main>
             <div id="experiences" class="experiences page-break">
-                <h1><i class="fa-solid fa-clipboard-check"></i>Experiences</h1>
-                <section class="experience" data-filter="desktop autom">
-                    <h2><i class="point"></i>Réseaux Informatiques Industriel</h2>
+                <h1><i class="fa-solid fa-clipboard-check"></i>Expériences</h1>
+                <section class="experience">
+                    <h2><i class="point"></i>Réseaux informatiques industriels</h2>
                     <p>ISIGNY-SAINTE-MÈRE, Isigny-sur-mer</p>
                     <span class="date"><span>CDI</span><BR />05/2023 à 09/2025<BR /><strong>2 ANS</strong></span>
                     <ul>
-                        <li>Projet <strong>Inventaire matériel</strong> (Application Desktop <span class="tag">.NET/WPF</span>, Mobile <span class="tag">.NET/Xamarin</span>, BDD <span class="tag">SQL Server</span>)</li>
-                        <li data-filter="autom">Intégration Supervision <span class="tag">Visionner</span></li>
-                        <li data-filter="autom">Administration switchs <span class="tag">Huawei S57</span>, passerelle <span class="tag">Fortinet</span></li>
-                        <li data-filter="autom">Déploiement supervision réseau <span class="tag">PRTG</span></li>
-                        <li data-filter="autom">Schématisation réseau logique / physique</li>
-                        <li data-filter="autom">Support aux utilisateurs et automaticiens sur les systèmes informatiques</li>
+                        <li>Développement d’une solution d’inventaire du matériel, avec applications de bureau et mobile</li>
+                        <li>Développement d’interfaces entre les systèmes MES et les outils de production</li>
+                        <li data-filter="industrial">Intégration de systèmes de supervision</li>
+                        <li data-filter="industrial">Administration des équipements réseau et des passerelles de sécurité</li>
+                        <li data-filter="industrial">Mise en place d’une supervision du réseau</li>
+                        <li data-filter="industrial">Documentation de l’architecture logique et physique du réseau</li>
+                        <li data-filter="industrial">Assistance aux utilisateurs et aux automaticiens sur les systèmes informatiques</li>
                     </ul>
+                    <p class="technologies"><strong>Technologies :</strong> .NET/WPF · .NET/Xamarin · SQL Server · Visionner · Huawei S57 · Fortinet · PRTG</p>
                     <div class="note">
                         <p>Issu du monde industriel, j’ai intégré cette entreprise sur un poste polyvalent,
                             combinant des missions techniques et variées.</p>
@@ -158,15 +162,16 @@
                     </div>
                 </section>
 
-                <section class="experience" data-filter="web">
+                <section class="experience">
                     <h2><i class="point"></i>Développeur Web</h2>
                     <p>LECAPITAINE, Saint Lô</p>
                     <span class="date"><span>CDI</span><BR />01/2023 à 03/2023<BR /><strong>3 MOIS</strong></span>
                     <ul>
-                        <li>Front-End <span class="tag">React / NodeJS</span><span class="tag">TypeScript</span></li>
-                        <li>Back-End <span class="tag">ASP.Net</span><span class="tag">Entity Framework</span></li>
-                        <li>Analyse Fonctionnelle et travail avec le service automatisme</li>
+                        <li>Développement des interfaces d’un ERP interne</li>
+                        <li>Développement des fonctionnalités côté serveur</li>
+                        <li>Analyse des besoins fonctionnels en collaboration avec le service automatisme</li>
                     </ul>
+                    <p class="technologies"><strong>Technologies :</strong> React / NodeJS · TypeScript · ASP.Net · Entity Framework</p>
                     <div class="note">
                         <p>Ma mission consistait à concevoir et implémenter des fonctionnalités Front-End et Back-End au
                             sein d’un ERP interne, dans un environnement de développement structuré autour de GitLab et
@@ -177,16 +182,17 @@
                     </div>
                 </section>
 
-                <section class="experience" data-filter="autom desktop">
+                <section class="experience">
                     <h2><i class="point"></i>Développeur Automatisme industriel</h2>
                     <p>ASPI (SIT), Saint Lô</p>
                     <span class="date"><span>CDI</span><BR />03/2014 à 12/2022<BR /><strong>9 ANS</strong></span>
                     <ul>
-                        <li>Développement supervision <strong>Visionner</strong> <span class="tag">C++/MFC</span> <span class="tag">OPC</span></li>
-                        <li>Développement des outils clients (gestionnaire de recettes, base de données, service de traçabilité) <span class="tag">WPF</span> <span class="tag">.NET</span> <span class="tag">Sql Server</span></li>
-                        <li data-filter="autom">Programmation automates Schneider <span class="tag">Ladder/Structured Text</span> <span class="tag">Modicon</span><span class="tag">Unity</span> <span class="tag">Control-Expert</span></li>
-                        <li>Intégration supervisions <span class="tag">WSP</span> <span class="tag">GP-Pro</span> <span class="tag">TIA</span> <span class="tag">InTouch</span> ...</li>
+                        <li>Reprise et évolution du logiciel de supervision <strong>Visionner</strong></li>
+                        <li>Conception d’outils métiers pour la gestion des recettes, des données et de la traçabilité</li>
+                        <li data-filter="industrial">Programmation automates Schneider</li>
+                        <li>Intégration et mise en service de systèmes de supervision</li>
                     </ul>
+                    <p class="technologies"><strong>Technologies :</strong> C++/MFC · OPC · WPF · .NET · Sql Server · Ladder/Structured Text · Modicon · Unity · Control-Expert · WSP · GP-Pro · TIA · InTouch</p>
                     <div class="note">
                         <p>Reprise et évolution d’un logiciel de supervision C++/MFC au sein d’une société spécialisée
                             en automatisme industriel.</p>
@@ -200,111 +206,140 @@
                     <p>EURIWARE, Equeurdreville</p>
                     <span class="date"><span>CDD</span><BR />02/2013 à 08/2013<BR /><strong>6 MOIS</strong></span>
                     <ul>
-                        <li>Assistance informatique / Hotline <span class="tag">Remote Desktop</span></li>
-                        <li>Gestion et résolution de problématiques informatiques</li>
+                        <li>Assistance informatique à distance auprès des utilisateurs</li>
+                        <li>Diagnostic et résolution des incidents informatiques</li>
                     </ul>
+                    <p class="technologies"><strong>Technologies :</strong> Remote Desktop</p>
                     <div class="note">
                         <p>Support informatique à distance auprès des utilisateurs internes de la société Areva (nouvellement Orano).</p>
                     </div>
                 </section>
 
-                <section class="experience" data-filter="desktop">
-                    <h2><i class="point"></i>Développeur Logiciel</h2>
-                    <p>QUERTECH INGENIERIE, Caen</p>
-                    <span class="date"><span>Stage</span><BR />10/2012 à 12/2012<BR /><strong>2 MOIS</strong></span>
-                    <ul>
-                        <li>Développement d’une application de gestion <span class="tag">C++/Qt</span></li>
-                        <li>Rédaction du guide utilisateur / dossier technique</li>
-                    </ul>
-                    <div class="note">
-                        <p>Stage de fin de formation AFPA axé sur le développement C++ et la découverte du framework Qt.
-                        </p>
-                        <p>Reprise et évolution d’un logiciel interne permettant la communication des déplacements X/Y
-                            vers la machine et la gestion des dossiers clients.</p>
-                    </div>
-                </section>
+                
 
-                <section class="experience" data-filter="web">
+                <section class="experience" data-hide-specialized="true">
                     <h2><i class="point"></i>Développeur Web</h2>
                     <p>ID-INFORMATIK, Cherbourg</p>
                     <span class="date"><span>Entrepreneur</span><BR />01/2010 à 01/2012<BR /><strong>2 ANS</strong></span>
                     <ul>
-                        <li>Développement d’un Framework Web <span class="tag">WebFramework</span></li>
-                        <li>Réalisation de sites Internet <span class="tag">PHP</span> <span class="tag">HTML/CSS</span> <span class="tag">PostgreSQL</span></li>
+                        <li>Conception d’un socle logiciel pour la création de sites web</li>
+                        <li>Réalisation de sites Internet</li>
                         <li>Dépannage informatique</li>
                     </ul>
+                    <p class="technologies"><strong>Technologies :</strong> WebFramework · PHP · HTML/CSS · PostgreSQL</p>
                     <div class="note">
                         <p>Cette expérience auto-entrepreneur ma permis d'améliorer mes compétences Web et de me confronter au marché du travail.</p>
                     </div>
                 </section>
                 
-                <section class="experience" data-filter="web">
+                <section class="experience hidden" data-hide-all="true">
                     <h2><i class="point"></i>Webmaster</h2>
                     <p>KALINKA, Cherbourg</p>
                     <span class="date"><span>CDD</span><BR />08/2007 à 11/2007<BR /><strong>3 MOIS</strong></span>
                     <ul>
-                        <li>Installation et maintenance d’un site e-commerce <span class="tag">os-commerce</span></li>
+                        <li>Installation et maintenance d’un site e-commerce</li>
                         <li>Création du catalogue</li>
                         <li>Création des publicités et retouches d’images</li>
                     </ul>
+                    <p class="technologies"><strong>Technologies :</strong> os-commerce</p>
                     <div class="note">
                         <p>Cette expérience ma permis de prendre en main la gestion d'un outils de vente en ligne.</p>
                     </div>
                 </section>
             </div>
+            <div id="projects" class="projects" data-filter="development industrial ai">
+                <h1>Projets réalisés</h1>
+                
+                <section class="project" data-filter="development ai">
+                    <h2>Project-Hub – Gestion de projets et intégration IA</h2>
+                    <p>Projet personnel – application web en développement</p>
+                    <ul>
+                        <li>Conception d’une application de structuration et de suivi de projets : fonctionnalités, ressources et livraisons versionnées.</li>
+                        <li>Développement d’une architecture de données pour organiser les entités et leurs relations.</li>
+                        <li>Intégration de GitHub pour relier la planification du projet au suivi du code.</li>
+                    </ul>
+                    <p class="technologies"><strong>Technologies :</strong> JavaScript · Next.js · SQL · GitHub · Fly.io</p>
+                    <p class="project-links"><a href="https://projects-hub.fly.dev/" target="_blank" rel="noopener noreferrer">Application en ligne</a></p>
+                </section>
+                <section class="project" data-filter="development ai">
+                    <h2>News Foundry – Revue de presse assistée par IA</h2>
+                    <p>Projet OpenClassrooms</p>
+                    <ul>
+                        <li>Conception d’une application de recherche et de synthèse d’actualités destinée aux journalistes.</li>
+                        <li>Intégration d’agents IA, de services de recherche d’actualités et d’une interface conversationnelle.</li>
+                        <li>Développement d’une API et d’une interface web avec gestion des conversations.</li>
+                    </ul>
+                    <p class="technologies"><strong>Technologies :</strong> Python · FastAPI · PostgreSQL · Next.js · Pydantic AI</p>
+                </section>
+                <section class="project" data-filter="development industrial">
+                    <h2>QUERTECH INGÉNIERIE – Application de gestion et communication machine</h2>
+                    <p>Stage de fin de formation AFPA, Caen</p>
+                    <span class="date">10/2012 à 12/2012</span>
+                    <ul>
+                        <li>Reprise et évolution d’un logiciel interne de gestion des dossiers clients et de communication des déplacements X/Y vers la machine.</li>
+                        <li>Rédaction de la documentation technique et du guide utilisateur.</li>
+                    </ul>
+                    <p class="technologies"><strong>Technologies :</strong> C++ · Qt</p>
+                </section>
+            </div>
             <div id="studies" class="etudes page-break">
                 <h1><i class="fa-solid fa-graduation-cap"></i>Formations</h1>
-                <section class="etude" data-filter="web desktop">
+                <section class="etude" data-filter="development industrial ai">
                     <h2><i class="point"></i>Formation Concepteur-Développeur IA</h2>
                     <p>OpenClassrooms, À Distance</p>
-                    <span class="date">11/2025 à maintenant<BR /><strong>1 AN</strong></span>
+                    <span class="date">11/2025 au 23/11/2026<BR /><strong>1 AN</strong></span>
                     <ul>
-                        <li>Développer des interfaces Front-End <span class="tag">HTML/CSS</span><span class="tag">Javascript</span></li>
-                        <li>Maitriser le Framework <span class="tag">Next.js/React</span><span class="tag">Express.js</span></li>
-                        <li>Intégrer des services IA <span class="tag">API REST</span></li>
-                        <li>Gérer et la visualiser des données <span class="tag">Python</span><span class="tag">Pandas/Numpy</span></li>
-                        <li>Appliquer les algorithmes de machine learning (modèles supervisés et non supervisés) <span class="tag">LLM</span> <span class="tag">API</span> <span class="tag">LangChain</span></li>
-                        <li>Développer des agents intelligents et des fonctionnalités de RAG (Retrieval-Augmented-Generation) <span class="tag">RAG</span></li>
+                        <li>Développer des interfaces Front-End</li>
+                        <li>Développer des applications web</li>
+                        <li>Intégrer des services d’intelligence artificielle dans des applications</li>
+                        <li>Traiter et visualiser des données</li>
+                        <li>Appliquer les algorithmes de machine learning (modèles supervisés et non supervisés)</li>
+                        <li>Concevoir des agents IA et des fonctionnalités de recherche documentaire augmentée</li>
                     </ul>
+                    <p class="technologies"><strong>Technologies :</strong> HTML/CSS · Javascript · Next.js/React · Express.js · API REST · Python · Pandas/Numpy · LLM · API · LangChain · RAG</p>
                 </section>
                 
-                <section class="etude" data-filter="autom">
+                <section class="etude" data-filter="industrial">
                     <h2><i class="point"></i>Formation Wonderware AppServer</h2>
                     <p>Wonderware, Lyon</p>
                     <span class="date">11/2017<BR /><strong>2 SEM</strong></span>
                     <ul>
-                        <li>Utilisation du logiciel de supervision <span class="tag">Application Server 2104R2</span></li>
-                        <li>Utilisation du logiciel de supervision <span class="tag">Intouch pour SP 2104R2</span></li>
+                        <li>Utilisation du logiciel de supervision</li>
+                        <li>Utilisation du logiciel de supervision</li>
                     </ul>
+                    <p class="technologies"><strong>Technologies :</strong> Application Server 2104R2 · Intouch pour SP 2104R2</p>
                 </section>
                 
-                <section class="etude" data-filter="autom">
+                <section class="etude" data-filter="industrial">
                     <h2><i class="point"></i>Formation PC Vue</h2>
                     <p>ARC Informatique, Saint-Lô</p>
                     <span class="date">03/2016<BR /><strong>1 SEM</strong></span>
                     <ul>
-                        <li>Utilisation du logiciel de supervision <span class="tag">GSI</span></li>
+                        <li>Utilisation du logiciel de supervision</li>
                     </ul>
+                    <p class="technologies"><strong>Technologies :</strong> PC Vue</p>
                 </section>
                 
-                <section class="etude" data-filter="autom">
+                <section class="etude" data-filter="industrial">
                     <h2><i class="point"></i>Formation Progiciel GSI</h2>
                     <p>Ordinal Software, Antony</p>
                     <span class="date">06/2014<BR /><strong>4 JR</strong></span>
                     <ul>
-                        <li>Utilisation du logiciel de supervision <span class="tag">PC Vue</span></li>
+                        <li>Utilisation du logiciel de supervision</li>
                     </ul>
+                    <p class="technologies"><strong>Technologies :</strong> GSI</p>
                 </section>
 
-                <section class="etude" data-filter="web desktop">
+                <section class="etude" data-filter="development industrial ai">
                     <h2><i class="point"></i>Formation Développeur logiciel</h2>
-                    <p>AFPA, Cean</p>
+                    <p>AFPA, Caen</p>
                     <span class="date">01/2012 à 09/2012<BR /><strong>9 MOIS</strong></span>
                     <ul>
-                        <li>Développer des interfaces Front-End<span class="tag">C++</span> <span class="tag">Qt</span></li>
-                        <li>Développer des interfaces Desktop<span class="tag">Java</span> <span class="tag">Swing</span></li>
-                        <li>Cahier des charges / Documentation / Conception<span class="tag">Merise/UML</span></li>
+                        <li>Développer des interfaces Front-End</li>
+                        <li>Développer des interfaces Desktop</li>
+                        <li>Cahier des charges / Documentation / Conception</li>
                     </ul>
+                    <p class="technologies"><strong>Technologies :</strong> C++ · Qt · Java · Swing · Merise/UML</p>
                 </section>
             </div>
         </main>
