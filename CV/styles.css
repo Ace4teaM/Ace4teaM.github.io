@@ -31,7 +31,7 @@ a:hover { text-decoration: underline; }
     gap: 6mm;
     box-shadow: 0 4px 24px #20304720;
 }
-header { grid-area: header; border-bottom: 2px solid var(--accent); padding-bottom: 4mm; }
+header { display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 5mm; grid-area: header; border-bottom: 2px solid var(--accent); padding-bottom: 4mm; }
 .header h1 { font-size: 25pt; line-height: 1.1; margin: 0 0 2mm; letter-spacing: .025em; }
 .header h2 { font-size: 14pt; line-height: 1.25; color: var(--accent); margin: 0; }
 #profile-summary { font-size: 10pt; line-height: 1.45; margin: 3mm 0 0; max-width: 175mm; }
@@ -52,7 +52,8 @@ main h2 + p { font-size: 9.5pt; font-weight: 600; color: var(--muted); margin: 1
 main ul, aside ul { padding-left: 4mm; margin: 1.2mm 0 0; font-size: 9pt; line-height: 1.35; }
 li + li { margin-top: .5mm; }
 main .technologies { font-size: 8pt; line-height: 1.3; color: var(--muted); margin: 1.2mm 0 0; }
-.logo { display: flex; justify-content: center; margin: 0 0 4mm; }
+.header { flex: 1; min-width: 0; }
+header .logo { display: flex; flex: 0 0 auto; justify-content: center; margin: 0; }
 .logo img { width: 29mm; height: 29mm; object-fit: cover; border-radius: 50%; }
 aside > div + div { margin-top: 4mm; }
 aside h2 { font-size: 9pt; margin: 2mm 0 .5mm; }
@@ -96,7 +97,7 @@ body.print { margin: 0; padding: 0; background: white; }
         position: relative;
     }
     .print-first header {
-        display: block;
+        display: flex;
         padding-bottom: 3mm;
         margin-bottom: 4mm;
         break-after: avoid;
@@ -105,6 +106,7 @@ body.print { margin: 0; padding: 0; background: white; }
         display: block;
         margin-right: 58mm;
     }
+    .print-first header .logo img { width: 25mm; height: 25mm; }
     .print-first aside {
         float: right;
         width: 54mm;
