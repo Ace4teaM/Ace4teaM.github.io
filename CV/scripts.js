@@ -1,4 +1,4 @@
-const items = document.querySelectorAll("[data-filter], [data-hide-general]");
+const items = document.querySelectorAll("[data-filter], [data-hide-specialized]");
 const { jsPDF } = window.jspdf;
 let curCategory = "general";
 const profiles = {
@@ -65,7 +65,8 @@ function getData()
             context: elm.querySelector("p").innerText,
             date: elm.querySelector(".date")?.innerText ?? "",
             bullets: Array.from(elm.querySelectorAll("li:not(.hidden)")).map(li => li.innerText.trim()),
-            technologies: elm.querySelector(".technologies")?.innerText ?? ""
+            technologies: elm.querySelector(".technologies")?.innerText ?? "",
+            links: Array.from(elm.querySelectorAll(".project-links a")).map(a => ({label: a.innerText.trim(), url: a.href}))
         })),
         experience: Array.from(document.querySelectorAll(".experience:not(.hidden)")).map(elm =>
             ({
@@ -99,8 +100,8 @@ function filter(category)
     document.querySelector("#profile-summary").textContent = profiles[category].summary;
     items.forEach(el => {
         const hidden = category === "general"
-            ? el.dataset.hideGeneral === "true"
-            : Boolean(el.dataset.filter) && !el.dataset.filter.split(/\s+/).includes(category);
+            ? false
+            : el.dataset.hideSpecialized === "true" || (Boolean(el.dataset.filter) && !el.dataset.filter.split(/\s+/).includes(category));
         el.classList.toggle("hidden", hidden);
     });
 }
@@ -243,6 +244,7 @@ document.querySelector("#btn-to-pdf-ats").addEventListener("click", (e)=>{
             if (project.date) addLine(project.date);
             project.bullets.forEach(b => addLine(`- ${b}`, bulletIndent));
             if (project.technologies) addLine(project.technologies);
+            project.links?.forEach(link => addLine(`${link.label} : ${link.url}`));
             y += sectionSpacing;
         });
     }
