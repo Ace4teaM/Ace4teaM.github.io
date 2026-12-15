@@ -112,14 +112,44 @@ document.addEventListener("click", (e)=>{
     document.querySelectorAll(".masked") .forEach((e)=>e.classList.remove("masked"));
 })
 
+// Move the existing nodes, preserving filters and restoring screen layout after print.
+let printLayout = null;
 window.addEventListener("beforeprint", () => {
-  showHiddenData();
-  document.querySelector("body").classList.add("print");
-})
-
+    if (printLayout) return;
+    showHiddenData();
+    const page = document.querySelector("#page");
+    const main = page.querySelector("main");
+    const header = page.querySelector("header");
+    const aside = page.querySelector("aside");
+    const experiences = document.querySelector("#experiences");
+    const projects = document.querySelector("#projects");
+    const studies = document.querySelector("#studies");
+    const first = document.createElement("div");
+    first.className = "print-first";
+    const experienceColumn = document.createElement("main");
+    experienceColumn.append(experiences);
+    first.append(header, experienceColumn, aside);
+    const second = document.createElement("main");
+    second.className = "print-second";
+    second.append(projects, studies);
+    page.append(first, second);
+    main.hidden = true;
+    printLayout = { page, main, header, aside, experiences, projects, studies, first, second, title: document.title };
+    document.title = "CV_Thomas_AUGUEY_" + curCategory;
+    document.body.classList.add("print");
+});
 window.addEventListener("afterprint", () => {
-  document.querySelector("body").classList.remove("print");
-})
+    if (!printLayout) return;
+    const { page, main, header, aside, experiences, projects, studies, first, second, title } = printLayout;
+    main.append(experiences, projects, studies);
+    page.prepend(header, aside);
+    first.remove();
+    second.remove();
+    main.hidden = false;
+    document.title = title;
+    document.body.classList.remove("print");
+    printLayout = null;
+});
 
 Object.keys(profiles).forEach(category => {
     document.querySelector(`#btn-filter-${category}`).addEventListener("click", () => filter(category));
@@ -138,30 +168,11 @@ document.querySelector("#btn-to-json").addEventListener("click", (e)=>{
     download(blob, `CV_Thomas_AUGUEY_${curCategory}.json`);
 })
 
-document.querySelector("#btn-to-pdf").addEventListener("click", async (e)=>{
-    try{
-        document.querySelector("body").classList.add("print");
-
-        showHiddenData();
-        await document.fonts.ready;
-        const element = document.getElementById("page");
-
-        const options = {
-            margin:       [5, 0, 5, 0],
-            pagebreak:    { mode: ['css'], avoid: ['.experience', '.etude', '.project'] },
-            filename:     `CV_Thomas_AUGUEY_${curCategory}.pdf`,
-            image:        { type: 'jpeg', quality: 0.98 },
-            html2canvas:  { scale: 2 },
-            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        };
-
-        await html2pdf().set(options).from(element).save();
-    }
-    finally
-    {
-        document.querySelector("body").classList.remove("print");
-    }
-})
+document.querySelector("#btn-to-pdf").addEventListener("click", async () => {
+    showHiddenData();
+    await document.fonts.ready;
+    window.print();
+});
 
 document.querySelector("#btn-to-pdf-ats").addEventListener("click", (e)=>{
     const data = getData();
