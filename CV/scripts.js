@@ -57,9 +57,10 @@ function getData()
         hardkills: Array.from(document.querySelectorAll("#hardkills li:not(.hidden)")).map(span => span.innerText.trim()),
         softkills: Array.from(document.querySelectorAll("#softkills li:not(.hidden)")).map(span => span.innerText.trim()),
 
-        projects: Array.from(document.querySelectorAll("#projects:not(.hidden) .project")).map(elm => ({
+        projects: Array.from(document.querySelectorAll("#projects:not(.hidden) .project:not(.hidden)")).map(elm => ({
             title: elm.querySelector("h2").innerText,
             context: elm.querySelector("p").innerText,
+            date: elm.querySelector(".date")?.innerText ?? "",
             bullets: Array.from(elm.querySelectorAll("li:not(.hidden)")).map(li => li.innerText.trim()),
             technologies: elm.querySelector(".technologies")?.innerText ?? ""
         })),
@@ -231,6 +232,7 @@ document.querySelector("#btn-to-pdf-ats").addEventListener("click", (e)=>{
         data.projects.forEach(project => {
             addLine(project.title, 0, "bold");
             addLine(project.context);
+            if (project.date) addLine(project.date);
             project.bullets.forEach(b => addLine(`- ${b}`, bulletIndent));
             if (project.technologies) addLine(project.technologies);
             y += sectionSpacing;
