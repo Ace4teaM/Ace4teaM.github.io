@@ -119,9 +119,9 @@ body.print { margin: 0; padding: 0; background: white; }
         font-size: 8.5pt;
         line-height: 1.2;
     }
-    .print-first aside > div + div { margin-top: 3mm; }
-    .print-first aside h1 { font-size: 11pt; margin-bottom: 2mm; }
-    .print-first aside .certificats p + p { margin-top: 1mm; }
+    .print-first aside > div + div { margin-top: 4%; }
+    .print-first aside h1 { font-size: 11pt; margin-bottom: 3mm; margin-top: 4mm; }
+    .print-first aside .certificats p + p { margin-top: 1.5mm; }
     .print-first aside p, .print-first aside a { line-height: 1.2; }
     /* Compact skills without changing the screen layout or removing content. */
     .print-first #hardkills,
