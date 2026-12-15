@@ -128,7 +128,10 @@ window.addEventListener("beforeprint", () => {
     first.className = "print-first";
     const experienceColumn = document.createElement("main");
     experienceColumn.append(experiences);
-    first.append(header, aside, experienceColumn);
+    const columns = document.createElement("div");
+    columns.className = "print-columns";
+    columns.append(aside, experienceColumn);
+    first.append(header, columns);
     const second = document.createElement("main");
     second.className = "print-second";
     second.append(projects, studies);
