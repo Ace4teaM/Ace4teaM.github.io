@@ -583,3 +583,26 @@ a:hover .left::after {
 .pdf:hover span {
   left: 30px;
 }
+/* Hiérarchie éditoriale du CV */
+#profile-summary {
+    font-size: 10pt;
+    line-height: 1.4;
+    margin: 8px 0 0;
+    color: #333;
+}
+.header h2 { font-size: 14pt; line-height: 1.25; }
+main h2 { letter-spacing: 0; font-variant-caps: normal; }
+main .technologies {
+    font-size: 8pt;
+    line-height: 1.35;
+    color: #555;
+    margin: 4px 0 0;
+}
+.projects { margin: 16px 0; padding-left: 1cm; }
+.project, .experience, .etude { break-inside: avoid; page-break-inside: avoid; }
+main ul { line-height: 1.4; }
+.print .page-a4 { height: auto !important; min-height: 29.7cm !important; padding: 0.5cm !important; }
+@media print {
+    .print .page-a4, .print main, .print aside { break-inside: auto; page-break-inside: auto; }
+    .page-break { page-break-before: auto; }
+}
