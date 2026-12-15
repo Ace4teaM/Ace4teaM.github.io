@@ -284,3 +284,17 @@ document.querySelector("#btn-to-pdf-ats").addEventListener("click", (e)=>{
 
     download(blob, `CV_Thomas_AUGUEY_ATS_${curCategory}.pdf`);
 })
+
+// Download the pre-generated PDF for the currently selected profile.
+document.querySelector("#btn-download-pdf").addEventListener("click", async () => {
+    const filename = "CV_Thomas_AUGUEY_" + curCategory + ".pdf";
+    try {
+        const response = await fetch("./pdf/" + filename, { cache: "no-cache" });
+        if (!response.ok) throw new Error("PDF indisponible");
+        const blob = await response.blob();
+        if (blob.type !== "application/pdf" && await blob.slice(0, 5).text() !== "%PDF-") throw new Error("Fichier invalide");
+        download(blob, filename);
+    } catch (error) {
+        alert("Le PDF automatique est indisponible. Utiliser le bouton PDF (imprimer).");
+    }
+});
