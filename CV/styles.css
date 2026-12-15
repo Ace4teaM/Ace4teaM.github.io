@@ -78,11 +78,39 @@ body.print { margin: 0; padding: 0; background: white; }
 .print #commands, .print .note { display: none !important; }
 .print .page-a4 { width: 210mm; min-height: 297mm; height: auto; margin: 0; box-shadow: none; }
 .print * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-@page { size: A4; margin: 0; }
+@page { size: A4; margin: 10mm; }
 @media print {
     body { margin: 0; padding: 0; background: white; }
     #commands, .note { display: none !important; }
-    .page-a4 { box-shadow: none; margin: 0; }
+    body.print .page-a4, .page-a4 {
+        display: block;
+        width: auto;
+        min-height: 0;
+        height: auto;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+    }
+    .print-first {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 54mm;
+        grid-template-areas: "header header" "main aside";
+        gap: 4mm;
+    }
+    .print-first header { padding-bottom: 3mm; }
+    .print-first .experience { margin-bottom: 2mm; }
+    .print-first main ul { line-height: 1.25; }
+    .print-first aside { padding: 3mm; }
+    .print-second {
+        display: block;
+        break-before: page;
+        page-break-before: always;
+    }
+    .print-second #studies { break-before: auto; page-break-before: auto; }
+    main h1, main h2 { break-after: avoid; page-break-after: avoid; }
+    .experience, .project, .etude { break-inside: avoid; page-break-inside: avoid; }
+    .page-break { break-before: auto; page-break-before: auto; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 @media screen and (max-width: 820px) {
     body:not(.print) .page-a4 { width: 100%; min-height: 0; padding: 5mm; grid-template-columns: minmax(0, 1fr) 48mm; gap: 4mm; }
